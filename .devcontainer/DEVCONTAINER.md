@@ -232,7 +232,7 @@ docker-compose -f .devcontainer/docker-compose.yml up -d --build
 
 ### devcontainer.json
 
-- **Base Image:** Official Playwright image latest (`mcr.microsoft.com/playwright:latest`)
+- **Base Image:** Official Playwright Noble image (`mcr.microsoft.com/playwright:v1.65.1-noble`)
 - **Features:** Java 17, Git
 - **Pre-installed Browsers:** Chromium, Firefox, WebKit
 - **VS Code Settings:** Prettier auto-format on save, ESLint auto-fix
@@ -242,7 +242,7 @@ docker-compose -f .devcontainer/docker-compose.yml up -d --build
 
 ### Dockerfile
 
-- Builds on the **official Playwright Docker image** latest
+- Builds on the **official Playwright Docker image** (`mcr.microsoft.com/playwright:v1.65.1-noble`)
 - Adds Java 17 for Allure reporting
 - Installs Allure CLI globally (v2.42.0)
 - Pre-installs global npm packages (TypeScript, npm latest)

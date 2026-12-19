@@ -1,5 +1,5 @@
 # Use official Playwright Docker image with all browsers pre-installed
-FROM mcr.microsoft.com/playwright:v1.62.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 # Install additional dependencies as root
 RUN apt-get update && apt-get install -y \

@@ -13,7 +13,7 @@ Test plans in plain language, one per test file. The folders mirror `tests/`.
 | [Products table](db/products.plan.md) | `tests/db/products.spec.ts`  | 5         |
 | [Orders tables](db/orders.plan.md)    | `tests/db/orders.spec.ts`    | 4         |
 
-`tests/web/seed.spec.ts` has no plan: it is an empty starting point for the Playwright test agents.
+`tests/web/seed.spec.ts` has no plan: it only opens the login page, as a starting point for the Playwright test agents.
 
 ## Conventions
 

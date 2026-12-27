@@ -11,9 +11,9 @@ interface ApiFixtures {
 
 /** Provides ready-to-use API clients. The base URL comes from the `api` project config. */
 export const test = base.extend<ApiFixtures>({
-  authApi: async ({ request }, use) => use(new AuthEndpoint(request)),
-  cartsApi: async ({ request }, use) => use(new CartsEndpoint(request)),
-  productsApi: async ({ request }, use) => use(new ProductsEndpoint(request)),
+  authApi: ({ request }, use) => use(new AuthEndpoint(request)),
+  cartsApi: ({ request }, use) => use(new CartsEndpoint(request)),
+  productsApi: ({ request }, use) => use(new ProductsEndpoint(request)),
 });
 
 export { expect } from '@playwright/test';

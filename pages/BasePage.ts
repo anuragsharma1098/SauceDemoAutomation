@@ -7,11 +7,11 @@ export abstract class BasePage {
     await this.page.goto(path || '/');
   }
 
-  async getTitle(): Promise<string> {
+  getTitle(): Promise<string> {
     return this.page.title();
   }
 
-  async getCurrentUrl(): Promise<string> {
+  getCurrentUrl(): string {
     return this.page.url();
   }
 

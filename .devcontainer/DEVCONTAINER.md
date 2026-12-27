@@ -165,7 +165,7 @@ npm run test:smoke
 npm run test:regression
 
 # Run specific test file
-npx playwright test tests/login.spec.ts
+npx playwright test tests/web/login.spec.ts
 
 # Type check TypeScript
 npm run type-check

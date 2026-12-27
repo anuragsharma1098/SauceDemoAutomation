@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 import * as allure from 'allure-js-commons';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
+import { LoginPage } from '../../pages/LoginPage';
+import { InventoryPage } from '../../pages/InventoryPage';
 import {
   VALID_CREDENTIALS,
   INVALID_CREDENTIALS_CASES,
   EMPTY_FIELD_CASES,
   LOCKED_USER,
-} from '../test-data/login.data';
+} from '../../testdata/login.data';
 
 test.describe('Login Functionality', () => {
   let loginPage: LoginPage;

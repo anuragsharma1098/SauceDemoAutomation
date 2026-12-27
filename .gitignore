@@ -1,10 +1,10 @@
 node_modules/
 dist/
 allure-results/
-allure-report/
+reports/
 test-results/
 playwright-report/
-# .env
+.env
 *.log
 .DS_Store
 .playwright-cli/

@@ -1,6 +1,6 @@
 ---
 name: add-test-scenario
-description: Add a new end-to-end test scenario to the SauceDemo Playwright suite, following this repo's Page Object Model, test-data, tagging, and Allure conventions, then run its quality gates. Use whenever asked to add, extend, or automate a new test case, user flow, or page coverage in tests/.
+description: Add a new end-to-end test scenario to the SauceDemo Playwright suite, following this repo's Page Object Model, testdata, tagging, and Allure conventions, then run its quality gates. Use whenever asked to add, extend, or automate a new test case, user flow, or page coverage in tests/.
 argument-hint: <scenario or flow to cover, e.g. "add a test for removing all items from the cart">
 ---
 
@@ -8,7 +8,7 @@ You are adding test coverage to the SauceDemo automation framework (Playwright +
 
 ## 1. Scope the scenario
 
-Identify: which flow (`login` / `cart` / `checkout`), which existing spec file it belongs in (`tests/login.spec.ts`, `tests/cart.spec.ts`, `tests/checkout.spec.ts`) or whether it needs a new one, and which tags apply (`@smoke` for critical path only, `@regression` otherwise, plus the feature tag).
+Identify: which flow (`login` / `cart` / `checkout`), which existing spec file it belongs in (`tests/web/login.spec.ts`, `tests/web/cart.spec.ts`, `tests/web/checkout.spec.ts`) or whether it needs a new one, and which tags apply (`@smoke` for critical path only, `@regression` otherwise, plus the feature tag).
 
 ## 2. Page objects first
 
@@ -19,11 +19,11 @@ Check whether the flow needs locators/actions that don't exist yet on the releva
 
 ## 3. Test data
 
-If the scenario needs credentials, product info, or expected strings not already in `test-data/`, add them there first (following `test-data/login.data.ts`'s pattern: JSDoc header, exported const, secrets sourced from `config/env.config.ts`). Don't inline literals into the spec.
+If the scenario needs credentials, product info, or expected strings not already in `testdata/`, add them there first (following `testdata/login.data.ts`'s pattern: JSDoc header, exported const, secrets sourced from `config/env.config.ts`). Don't inline literals into the spec.
 
 ## 4. Write the spec
 
-Use the `test-author` subagent (via the Agent tool) to write the actual test(s), or write directly if the change is trivial — either way it must match `tests/login.spec.ts`'s shape: `test.describe` grouping, `{ tag: [...] }` on every `test()`, `allure.step()` around each logical action/assertion group, assertions via `expect()`, zero `waitForTimeout()`.
+Use the `test-author` subagent (via the Agent tool) to write the actual test(s), or write directly if the change is trivial — either way it must match `tests/web/login.spec.ts`'s shape: `test.describe` grouping, `{ tag: [...] }` on every `test()`, `allure.step()` around each logical action/assertion group, assertions via `expect()`, zero `waitForTimeout()`.
 
 ## 5. Verify
 

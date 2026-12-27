@@ -9,7 +9,7 @@ export default [
       'node_modules',
       'dist',
       'build',
-      'allure-report',
+      'reports',
       'allure-results',
       'test-results',
       'coverage',

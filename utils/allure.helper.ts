@@ -9,4 +9,6 @@ export const Tags = {
   REGRESSION: '@regression',
   LOGIN: '@login',
   CART: '@cart',
+  API: '@api',
+  DB: '@db',
 };

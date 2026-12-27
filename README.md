@@ -33,7 +33,7 @@ A scalable, CI-ready end-to-end automation framework for [https://www.saucedemo.
 | Reporting           | Allure                                                  |
 | Parallel Execution  | Yes (configurable workers)                              |
 | Tag-based Execution | `@smoke`, `@regression`, `@login`, `@cart`, `@checkout` |
-| Data-driven Tests   | Yes (separate test-data layer)                          |
+| Data-driven Tests   | Yes (separate testdata layer)                           |
 | Session Reuse       | Auth helper for efficient setup                         |
 | CI Integration      | GitHub Actions                                          |
 | Retry Mechanism     | 1 retry locally, 2 retries in CI                        |
@@ -45,8 +45,15 @@ A scalable, CI-ready end-to-end automation framework for [https://www.saucedemo.
 ```
 saucedemo-automation/
 │
+├── api/                        # API layer (targets the DummyJSON practice API)
+│   ├── endpoints/              # Endpoint clients
+│   └── schemas/                # Response schemas
+│
 ├── config/
 │   └── env.config.ts           # Centralized environment variables & credentials
+│
+├── custom-report/              # Custom reporter code (placeholder)
+├── fixtures/                   # Fixtures for API clients and the test database
 │
 ├── pages/                      # Page Object Model layer
 │   ├── BasePage.ts             # Shared page methods (navigate, getTitle, etc.)
@@ -55,22 +62,38 @@ saucedemo-automation/
 │   ├── CartPage.ts             # Cart page locators & actions
 │   └── CheckoutPage.ts         # Checkout flow locators & actions
 │
-├── test-data/                  # Decoupled test data
+├── prompts/                    # AI prompts (placeholder)
+│
+├── specs/                      # Test plans in plain language, mirroring tests/
+│
+├── testdata/                   # Decoupled test data
+│   ├── api.data.ts             # API inputs & expected errors
+│   ├── checkout.data.ts        # Customer details & expected totals
+│   ├── db.data.ts              # Database schema & seed data
 │   ├── login.data.ts           # Login credentials & expected messages
 │   └── products.data.ts        # Product names & prices
 │
 ├── tests/                      # Test specifications
-│   ├── login.spec.ts           # Login test scenarios (positive, negative, edge)
-│   ├── cart.spec.ts            # Cart test scenarios (add, validate, remove)
-│   └── checkout.spec.ts        # Checkout test scenarios (happy path + validation)
+│   ├── web/                    # Browser UI tests
+│   │   ├── login.spec.ts       # Login test scenarios (positive, negative, edge)
+│   │   ├── cart.spec.ts        # Cart test scenarios (add, validate, remove)
+│   │   ├── checkout.spec.ts    # Checkout test scenarios (happy path + validation)
+│   │   └── seed.spec.ts        # Seed file for the Playwright test agents
+│   ├── api/                    # API tests (auth, products, carts)
+│   └── db/                     # Database tests (in-memory SQLite)
 │
 ├── utils/
 │   ├── allure.helper.ts        # Allure step & tag helpers
-│   └── auth.helper.ts          # Session reuse utilities
+│   ├── auth.helper.ts          # Session reuse utilities
+│   └── db.helper.ts            # SQLite data access for the DB tests
 │
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml      # GitHub Actions CI pipeline
+│
+├── allure-results/             # Raw Allure results (generated, git-ignored)
+├── reports/                    # Generated HTML reports (git-ignored)
+├── test-results/               # Traces, screenshots, videos (generated, git-ignored)
 │
 ├── .env                        # Environment variables (not committed)
 ├── .env.example                # Example env file (committed)
@@ -83,7 +106,7 @@ saucedemo-automation/
 
 ## Prerequisites
 
-- **Node.js** v18 or higher
+- **Node.js** v24 or higher (the database tests use the built-in `node:sqlite` module)
 - **npm** v9 or higher
 - **Java** 8+ (required for Allure CLI report generation)
 - **Allure CLI** — install via:
@@ -192,11 +215,21 @@ npx playwright test --grep @checkout
 npm run test:headed
 ```
 
+### Run one type of test
+
+```bash
+npm run test:web   # browser tests against SauceDemo
+npm run test:api   # API tests, no browser
+npm run test:db    # database tests, no browser or network
+```
+
+SauceDemo has no public API or database, so these two suites use stand-ins. The API tests call [DummyJSON](https://dummyjson.com), a public practice API (override with `API_BASE_URL`, `API_USERNAME` and `API_PASSWORD`). The database tests run against a sample shop schema in an in-memory SQLite database that is created fresh for each test.
+
 ### Run a specific test file
 
 ```bash
-npx playwright test tests/login.spec.ts
-npx playwright test tests/cart.spec.ts
+npx playwright test tests/web/login.spec.ts
+npx playwright test tests/web/cart.spec.ts
 ```
 
 ### Run a specific test by name
@@ -405,7 +438,7 @@ npm run allure:serve
 
 ## Test Coverage
 
-### Login Tests (`tests/login.spec.ts`)
+### Login Tests (`tests/web/login.spec.ts`)
 
 #### Positive Scenarios
 
@@ -445,7 +478,7 @@ npm run allure:serve
 
 ---
 
-### Cart Tests (`tests/cart.spec.ts`)
+### Cart Tests (`tests/web/cart.spec.ts`)
 
 #### Add to Cart
 
@@ -474,12 +507,16 @@ npm run allure:serve
 | Remove all items clears badge               | `@regression` |
 | Continue Shopping returns to inventory      | `@regression` |
 
-### Checkout Tests (`tests/checkout.spec.ts`)
+### Checkout Tests (`tests/web/checkout.spec.ts`)
 
 | Test                                                   | Tag           |
 | ------------------------------------------------------ | ------------- |
 | Complete checkout flow with valid customer information | `@smoke`      |
 | Prevent checkout when required details are missing     | `@regression` |
+| Missing first name, last name or postal code (3 cases) | `@regression` |
+| Item total, tax and total on the overview page         | `@regression` |
+| Cancel from the information page returns to the cart   | `@regression` |
+| Cancel from the overview page returns to the inventory | `@regression` |
 
 ---
 
@@ -499,7 +536,7 @@ All page objects extend `BasePage`, which provides shared methods (`navigate`, `
 
 ### Separation of test data
 
-Test data (credentials, product names/prices, error messages) lives in `test-data/`. Tests import data rather than embedding strings. Benefits:
+Test data (credentials, product names/prices, error messages) lives in `testdata/`. Tests import data rather than embedding strings. Benefits:
 
 - Updating values requires touching one file
 - Data-driven tests are straightforward to extend
@@ -530,7 +567,7 @@ The `createAuthenticatedContext` utility logs in once and reuses the browser con
 ## Assumptions Made
 
 1. **SauceDemo credentials are public** — the `.env.example` includes real credentials since this is a public training site.
-2. **Product prices are stable** — prices in `test-data/products.data.ts` reflect the site at time of writing. If the site changes them, update the data file.
+2. **Product prices are stable** — prices in `testdata/products.data.ts` reflect the site at time of writing. If the site changes them, update the data file.
 3. **`data-test` attributes are stable** — SauceDemo is designed for automation practice, so these selectors are expected to remain consistent.
 4. **Java is available for Allure** — the Allure CLI requires Java. Instructions assume it is installed.
 5. **Tests run against production SauceDemo** — there is no local server; all tests hit `https://www.saucedemo.com`.
@@ -542,9 +579,9 @@ The `createAuthenticatedContext` utility logs in once and reuses the browser con
 The included `.github/workflows/playwright.yml` pipeline:
 
 1. Triggers on push to `main`/`develop`, on pull requests, or manually.
-2. Installs Node.js 20 and Playwright with Chromium.
+2. Installs Node.js 24 and Playwright with Chromium.
 3. Runs smoke tests first, then the full regression suite.
-4. Uploads `allure-results/` and the generated `allure-report/` as build artifacts.
+4. Uploads `allure-results/` and the generated `reports/allure-report/` as build artifacts.
 5. Uploads Playwright `test-results/` (screenshots, videos, traces) on failure.
 
 To use with your own GitHub repository:

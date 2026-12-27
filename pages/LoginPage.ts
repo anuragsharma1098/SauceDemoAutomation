@@ -38,7 +38,7 @@ export class LoginPage extends BasePage {
     await this.errorButton.click();
   }
 
-  async isErrorVisible(): Promise<boolean> {
+  isErrorVisible(): Promise<boolean> {
     return this.errorMessage.isVisible();
   }
 

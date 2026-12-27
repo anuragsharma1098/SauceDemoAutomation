@@ -26,15 +26,15 @@ export class CartPage extends BasePage {
    * NOTE: use expect(cartPage.cartItems).toHaveCount(n) in assertions
    * instead of this method when you need auto-retry after a DOM change.
    */
-  async getCartItemCount(): Promise<number> {
+  getCartItemCount(): Promise<number> {
     return this.cartItems.count();
   }
 
-  async getProductNames(): Promise<string[]> {
+  getProductNames(): Promise<string[]> {
     return this.page.locator('[data-test="inventory-item-name"]').allTextContents();
   }
 
-  async getProductPrices(): Promise<string[]> {
+  getProductPrices(): Promise<string[]> {
     return this.page.locator('[data-test="inventory-item-price"]').allTextContents();
   }
 

@@ -51,14 +51,14 @@ export class InventoryPage extends BasePage {
     const isVisible = await this.cartBadge.isVisible();
     if (!isVisible) return 0;
     const text = await this.cartBadge.textContent();
-    return parseInt(text || '0', 10);
+    return Number.parseInt(text || '0', 10);
   }
 
   async goToCart(): Promise<void> {
     await this.cartIcon.click();
   }
 
-  async getInventoryItemCount(): Promise<number> {
+  getInventoryItemCount(): Promise<number> {
     return this.inventoryItems.count();
   }
 

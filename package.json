@@ -13,6 +13,7 @@
     "test:web": "playwright test --project=chromium",
     "test:api": "playwright test --project=api",
     "test:db": "playwright test --project=db",
+    "browsers:install": "playwright install --with-deps chromium",
     "test:headed": "playwright test --project=chromium --headed",
     "test:ci": "CI=true playwright test",
     "allure:generate": "allure generate allure-results --clean -o reports/allure-report",
@@ -33,7 +34,7 @@
   "license": "ISC",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",

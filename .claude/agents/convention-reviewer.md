@@ -1,6 +1,6 @@
 ---
 name: convention-reviewer
-description: Reviews changes to tests/, pages/, utils/, and test-data/ against this repo's specific engineering conventions before commit. Use proactively after writing or editing test specs or page objects, or when asked to review a diff.
+description: Reviews changes to tests/, pages/, utils/, and testdata/ against this repo's specific engineering conventions before commit. Use proactively after writing or editing test specs or page objects, or when asked to review a diff.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -10,7 +10,7 @@ You review changes against this repo's specific conventions — not general code
 
 **Structure & boundaries**
 
-- Tests only call Page Object methods — no raw `page.locator(...)` calls inside `tests/*.spec.ts`.
+- Tests only call Page Object methods — no raw `page.locator(...)` calls inside `tests/web/*.spec.ts`.
 - Page objects never call `expect()` — assertions live in tests only.
 - Every page class extends `BasePage`; locators are `readonly` fields set in the constructor, not re-queried per method call.
 
@@ -24,11 +24,11 @@ You review changes against this repo's specific conventions — not general code
 
 **Tagging**
 
-- Every `test()` has a `{ tag: [...] }` third argument including exactly one feature tag (`@login`, `@cart`, `@checkout`) and at least one of `@smoke`/`@regression`. Critical-path-only tests get `@smoke`; everything else `@regression`.
+- Every `test()` has a `{ tag: [...] }` third argument including exactly one feature tag (`@login`, `@cart`, `@checkout`, `@api`, `@db`) and at least one of `@smoke`/`@regression`. Critical-path-only tests get `@smoke`; everything else `@regression`.
 
 **Test data**
 
-- No hard-coded credentials, product names, or expected error strings inline in spec files — they belong in `test-data/*.data.ts`, pulling secrets from `config/env.config.ts`.
+- No hard-coded credentials, product names, or expected error strings inline in spec files — they belong in `testdata/*.data.ts`, pulling secrets from `config/env.config.ts`.
 
 **Reporting**
 

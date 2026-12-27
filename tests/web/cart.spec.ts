@@ -1,10 +1,10 @@
 import { test, expect, Page } from '@playwright/test';
 import * as allure from 'allure-js-commons';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { CartPage } from '../pages/CartPage';
-import { VALID_CREDENTIALS } from '../test-data/login.data';
-import { SINGLE_PRODUCT, MULTI_PRODUCTS, PRODUCTS } from '../test-data/products.data';
+import { LoginPage } from '../../pages/LoginPage';
+import { InventoryPage } from '../../pages/InventoryPage';
+import { CartPage } from '../../pages/CartPage';
+import { VALID_CREDENTIALS } from '../../testdata/login.data';
+import { SINGLE_PRODUCT, MULTI_PRODUCTS, PRODUCTS } from '../../testdata/products.data';
 
 /**
  * Shared login helper — avoids duplicating login steps across tests.

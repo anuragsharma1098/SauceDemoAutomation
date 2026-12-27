@@ -1,7 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import * as dotenv from 'dotenv';
-
-dotenv.config();
+import { ENV } from './config/env.config';
 
 export default defineConfig({
   testDir: './tests',
@@ -25,7 +23,7 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL || 'https://www.saucedemo.com',
+    baseURL: ENV.baseURL,
     headless: true,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -37,7 +35,18 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testDir: './tests/web',
       use: { ...devices['Desktop Chrome'] },
+    },
+    // The api and db projects never open a page, so they do not launch a browser.
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: { baseURL: ENV.api.baseURL },
+    },
+    {
+      name: 'db',
+      testDir: './tests/db',
     },
   ],
 });

@@ -11,6 +11,9 @@ export class CheckoutPage extends BasePage {
   readonly cancelButton: Locator;
   readonly errorMessage: Locator;
   readonly completeHeader: Locator;
+  readonly itemTotalLabel: Locator;
+  readonly taxLabel: Locator;
+  readonly totalLabel: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -23,6 +26,9 @@ export class CheckoutPage extends BasePage {
     this.cancelButton = page.locator('[data-test="cancel"]');
     this.errorMessage = page.locator('[data-test="error"]');
     this.completeHeader = page.locator('.complete-header');
+    this.itemTotalLabel = page.locator('[data-test="subtotal-label"]');
+    this.taxLabel = page.locator('[data-test="tax-label"]');
+    this.totalLabel = page.locator('[data-test="total-label"]');
   }
 
   async fillCustomerInfo(firstName: string, lastName: string, postalCode: string): Promise<void> {
@@ -37,5 +43,9 @@ export class CheckoutPage extends BasePage {
 
   async finishCheckout(): Promise<void> {
     await this.finishButton.click();
+  }
+
+  async cancelCheckout(): Promise<void> {
+    await this.cancelButton.click();
   }
 }
